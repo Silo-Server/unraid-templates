@@ -157,12 +157,12 @@ template remains available for installations that need it.
 ### Checking pgvector in a separate PostgreSQL container
 
 The `Silo-PostgreSQL` template tracks `pgvector/pgvector:pg18`. The tag
-selects PostgreSQL 18, but the bundled pgvector version can change. Updating
-the image can make a newer extension available while an existing Silo
-database still uses the earlier version.
+selects PostgreSQL 18, but the bundled pgvector library can change. New
+sessions can load the new library even while the database catalog lists
+the old extension version.
 
-Connect to the Silo database and compare the two versions before planning
-an extension upgrade.
+Connect to the Silo database to compare the version recorded in the
+catalog with the default version available in the container.
 
 ```sql
 SELECT installed_version, default_version
@@ -171,10 +171,14 @@ WHERE name = 'vector';
 ```
 
 A null `installed_version` means the extension is available but has not been
-created in this database. If you plan to move from 0.x to 1.0, review the
-[pgvector upgrade notes](https://github.com/pgvector/pgvector/blob/v1.0.0/README.md#10).
-Version 1.0 changes the defaults for HNSW and IVFFlat index scans. Back up
-the database and check search performance on a copy before upgrading.
+created in this database. The query cannot tell you which library a
+session has loaded.
+
+Before updating the image, back up the database and test the new image
+on a copy. Check the PostgreSQL logs for collation version warnings and
+compare search performance. [pgvector 1.0](https://github.com/pgvector/pgvector/blob/v1.0.0/README.md#10)
+changes the defaults for HNSW and IVFFlat index scans. Those changes can
+take effect before you run `ALTER EXTENSION vector UPDATE`.
 
 ### Installation tests
 
