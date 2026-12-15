@@ -154,6 +154,30 @@ planning a migration. Keep the old service containers and data until the
 migration has been completed and verified. The separate `Silo-PostgreSQL`
 template remains available for installations that need it.
 
+### Checking pgvector in a separate PostgreSQL container
+
+The `Silo-PostgreSQL` template tracks `pgvector/pgvector:pg18`. The tag
+selects PostgreSQL 18, but the bundled pgvector version can change. Updating
+the image can make a newer extension available while an existing Silo
+database still uses the earlier version.
+
+Connect to the Silo database and compare the two versions before planning
+an extension upgrade.
+
+```sql
+SELECT installed_version, default_version
+FROM pg_available_extensions
+WHERE name = 'vector';
+```
+
+A null `installed_version` means the extension is available but has not been
+created in this database. If you plan to move from 0.x to 1.0, review the
+[pgvector upgrade notes](https://github.com/pgvector/pgvector/blob/v1.0.0/README.md#10).
+Version 1.0 changes the defaults for HNSW and IVFFlat index scans. Back up
+the database and check search performance on a copy before upgrading.
+
+### Installation tests
+
 The test behind these defaults covered a **fresh install**, not migration:
 Unraid 7.4.0-rc.1, Silo build 1811, bundled PostgreSQL and Redis, setup and
 library persistence across a restart, a synthetic H.264/AAC sample, 720p direct
