@@ -7,10 +7,16 @@ Unraid-specific workflow.
 
 ## Before you start
 
-Open an [issue](https://github.com/Silo-Server/unraid-templates/issues) before
-changing container topology, required services, networking defaults, storage
-layout, or upgrade behavior. Documentation corrections and narrow template
-fixes can go straight to a pull request.
+We accept pull requests from maintainers and eligible contributors. Contributors
+need a previous pull request merged in a Silo repository or a maintainer’s
+invitation.
+
+Bug fixes do not require a new issue. Describe the problem and how you verified
+the fix in the pull request. Link an existing issue if one covers the bug.
+
+For work beyond a bug fix, coordinate with maintainers before changing
+container topology, required services, networking defaults, storage layout, or
+upgrade behavior.
 
 This repository owns Community Applications XML and Unraid-specific guidance.
 Server configuration and container behavior belong in
