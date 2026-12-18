@@ -235,9 +235,8 @@ cp templates/*.xml /boot/config/plugins/dockerMan/templates-user/
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Changes to
-topology, required services, networking defaults, storage, or upgrade behavior
-should start as an issue.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for eligibility and validation.
+Maintainers and eligible contributors can submit bug fixes without a new issue.
 
 ## License
 
